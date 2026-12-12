@@ -23,7 +23,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_PASSWORD: ${DB_PASS:?DB_PASS is not set - create .env from .env.example}
       POSTGRES_DB: ${DB_NAME:-cc_manager}
     volumes:
       - pgdata:/var/lib/postgresql/data
